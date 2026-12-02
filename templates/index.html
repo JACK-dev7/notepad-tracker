@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notepad Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><div><h1>Notepad Tracker</h1><p>Your notes, with a history</p></div></div>
+      <span id="save-status" class="status" aria-live="polite">Ready</span>
+    </header>
+    <section class="workspace">
+      <aside class="sidebar">
+        <div class="side-heading"><h2>Files</h2><button id="new-file" class="icon-button" title="Create a note">＋</button></div>
+        <label class="location-label" for="location">Location on this computer</label>
+        <div class="location-row"><input id="location" type="text" autocomplete="off"><button id="go-location" class="subtle-button">Go</button></div>
+        <button id="up-folder" class="up-button">↑ Parent folder</button>
+        <nav id="file-list" aria-label="Files and folders"></nav>
+        <p class="sidebar-hint">Notes are saved to the path shown above. Each saved edit creates a Git commit in that folder (or its existing repository).</p>
+      </aside>
+      <section class="editor-panel">
+        <div class="editor-toolbar"><div><span class="file-label">CURRENT NOTE</span><strong id="current-file">No file open</strong></div><span class="shortcut">Auto-saves after you pause</span></div>
+        <textarea id="editor" placeholder="Choose a note or create a new one…" spellcheck="true" disabled aria-label="Note editor"></textarea>
+        <footer class="editor-footer"><span id="word-count">0 words</span><span id="commit-info">Changes are versioned with Git</span></footer>
+      </section>
+    </section>
+  </main>
+  <dialog id="new-file-dialog"><form method="dialog" id="new-file-form"><h2>Create a note</h2><label for="filename">File name</label><input id="filename" value="note.txt" required><div class="dialog-actions"><button value="cancel" class="subtle-button">Cancel</button><button id="create-file" value="default" class="primary-button">Create note</button></div></form></dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
